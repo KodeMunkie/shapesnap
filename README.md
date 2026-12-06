@@ -1,7 +1,8 @@
 # 🃏 Shapesnap 🃏
 > Transform images to SVG using primitive shapes.
 
-This library renders raster images to SVG images
+This library renders raster images to SVG images.
+
 The algorithm repeatedly generates and mutates shapes, keeping only those that closely match the original bitmap. 
 
 Effectively it plays the card game "snap" with shapes until it finds a good match.
