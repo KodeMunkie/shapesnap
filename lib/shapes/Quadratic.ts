@@ -12,14 +12,14 @@ export class Quadratic extends Shape {
   private x3:number;
   private y3:number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.x1 = randomIntInclusive(0, xBound);
     this.y1 = randomIntInclusive(0, yBound);
-    this.x2 = this.x1 + randomIntInclusive(-Quadratic.MAX_SIZE, Quadratic.MAX_SIZE);
-    this.y2 = this.y1 + randomIntInclusive(-Quadratic.MAX_SIZE, Quadratic.MAX_SIZE);
-    this.x3 = this.x1 + randomIntInclusive(-Quadratic.MAX_SIZE, Quadratic.MAX_SIZE);
-    this.y3 = this.y1 + randomIntInclusive(-Quadratic.MAX_SIZE, Quadratic.MAX_SIZE);
+    this.x2 = this.x1 + randomIntInclusive(-this.maxSize, this.maxSize);
+    this.y2 = this.y1 + randomIntInclusive(-this.maxSize, this.maxSize);
+    this.x3 = this.x1 + randomIntInclusive(-this.maxSize, this.maxSize);
+    this.y3 = this.y1 + randomIntInclusive(-this.maxSize, this.maxSize);
   }
 
   set props([x1, y1, x2, y2, x3, y3]) {
@@ -45,7 +45,7 @@ export class Quadratic extends Shape {
   }
 
   clone(): Shape {
-    const quadratic = new Quadratic(this.xBound, this.yBound);
+    const quadratic = new Quadratic(this.xBound, this.yBound, this.maxSize);
     quadratic.props = this.props;
     return quadratic;
   }

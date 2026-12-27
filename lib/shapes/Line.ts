@@ -10,12 +10,12 @@ export class Line extends Shape {
   private x2:number;
   private y2:number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.x1 = randomIntInclusive(0, xBound);
     this.y1 = randomIntInclusive(0, yBound);
-    this.x2 = this.x1 + randomIntInclusive(-Line.MAX_SIZE, Line.MAX_SIZE);
-    this.y2 = this.y1 + randomIntInclusive(-Line.MAX_SIZE, Line.MAX_SIZE);
+    this.x2 = this.x1 + randomIntInclusive(-this.maxSize, this.maxSize);
+    this.y2 = this.y1 + randomIntInclusive(-this.maxSize, this.maxSize);
   }
 
   set props([x1, y1, x2, y2]) {
@@ -43,7 +43,7 @@ export class Line extends Shape {
   }
 
   clone(): Shape {
-    const line: Line = new Line(this.xBound, this.yBound);
+    const line: Line = new Line(this.xBound, this.yBound, this.maxSize);
     line.props = this.props;
     return line;
   }

@@ -9,11 +9,11 @@ export class Circle extends Shape {
   private cy: number;
   private r: number;
 
-  constructor(xBound:number, yBound:number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.cx = randomIntInclusive(0, xBound);
     this.cy = randomIntInclusive(0, yBound);
-    this.r = randomIntInclusive(1, Circle.MAX_SIZE);
+    this.r = randomIntInclusive(1, this.maxSize);
   }
 
   set props([cx, cy, r]) {
@@ -39,7 +39,7 @@ export class Circle extends Shape {
   }
 
   clone(): Shape {
-    const circle: Circle = new Circle(this.xBound, this.yBound);
+    const circle: Circle = new Circle(this.xBound, this.yBound, this.maxSize);
     circle.props = this.props;
     return circle;
   }

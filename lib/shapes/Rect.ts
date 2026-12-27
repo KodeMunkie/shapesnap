@@ -10,12 +10,12 @@ export class Rect extends Shape {
   private width: number;
   private height: number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.x = randomIntInclusive(0, xBound);
     this.y = randomIntInclusive(0, yBound);
-    this.width = clampToInt(randomIntInclusive(1, Rect.MAX_SIZE*2), 1, xBound - this.x);
-    this.height = clampToInt(randomIntInclusive(1, Rect.MAX_SIZE*2), 1, yBound - this.y);
+    this.width = clampToInt(randomIntInclusive(1, this.maxSize*2), 1, xBound - this.x);
+    this.height = clampToInt(randomIntInclusive(1, this.maxSize*2), 1, yBound - this.y);
   }
 
   set props([x, y, width, height]) {
@@ -42,7 +42,7 @@ export class Rect extends Shape {
   }
 
   clone(): Shape {
-    const rectangle: Rect = new Rect(this.xBound, this.yBound);
+    const rectangle: Rect = new Rect(this.xBound, this.yBound, this.maxSize);
     rectangle.props = this.props;
     return rectangle;
   }

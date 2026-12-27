@@ -2,7 +2,7 @@
  * Calculates the average color of all the pixels in an image
  */
 import { clampToInt } from './util';
-import { draw } from './image';
+import { copyScanlines, draw } from './image';
 import { RGBA } from 'color-blend/dist/types';
 import { NdArray } from 'ndarray';
 import { Shape } from '../shapes/Shape';
@@ -30,13 +30,15 @@ export const backgroundColor = (image: any): RGBA => {
 };
 
 /**
- * Calculates the necessary color to move current closer to target
+ * Calculates the paint color which, drawn over current at the given alpha (0-255), best moves those pixels
+ * toward target. This is the least-squares solution from Primitive: solve
+ * current + (paint - current) * alpha/255 = target for paint, averaged over the pixels, in 16-bit fixed point.
  */
 export const scanlineColor = (target: NdArray, current: NdArray, scanlines: number[][], alpha: number): RGBA => {
   const total: number[] = [0, 0, 0];
   let pixels: number = 0;
 
-  const a: number = alpha+1;
+  const a: number = 257 * 255 / Math.max(alpha, 1);
 
   scanlines.forEach(([y, x1, x2]) => {
     for (let x = x1; x < x2 + 1; x += 1) {
@@ -50,6 +52,10 @@ export const scanlineColor = (target: NdArray, current: NdArray, scanlines: numb
       ++pixels;
     }
   });
+
+  if (pixels === 0) {
+    return { r: 0, g: 0, b: 0, a: alpha };
+  }
 
   return {
     r: clampToInt(Math.round(total[0] / pixels) >> 8, 0, 255),
@@ -125,6 +131,8 @@ export const energy = (shape: Shape, alpha: number, target: NdArray, current: Nd
   const scanlines: number[][] = shape.rasterize();
   const color: RGBA = scanlineColor(target, current, scanlines, alpha);
 
+  // Reset the scratch pixels to the current canvas so earlier candidates don't leak into this score
+  copyScanlines(buffer, current, scanlines);
   draw(buffer, color, scanlines);
   return differencePartial(target, current, buffer, score, scanlines);
 };

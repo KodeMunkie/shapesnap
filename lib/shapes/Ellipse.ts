@@ -10,12 +10,12 @@ export class Ellipse extends Shape {
   private rx: number;
   private ry: number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.cx = randomIntInclusive(0, xBound);
     this.cy = randomIntInclusive(0, yBound);
-    this.rx = randomIntInclusive(1, Ellipse.MAX_SIZE);
-    this.ry = randomIntInclusive(1, Ellipse.MAX_SIZE);
+    this.rx = randomIntInclusive(1, this.maxSize);
+    this.ry = randomIntInclusive(1, this.maxSize);
   }
 
   set props([cx, cy, rx, ry]) {
@@ -42,7 +42,7 @@ export class Ellipse extends Shape {
   }
 
   clone(): Shape {
-    const ellipse: Ellipse = new Ellipse(this.xBound, this.yBound);
+    const ellipse: Ellipse = new Ellipse(this.xBound, this.yBound, this.maxSize);
     ellipse.props = this.props;
     return ellipse;
   }

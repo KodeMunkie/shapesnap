@@ -7,7 +7,7 @@ import { Shape } from '../shapes/Shape';
 import { NdArray } from 'ndarray';
 import { Options } from '../config/Options';
 
-export const bestRandomState = (shapeTypes: string[], alpha: number, amountOfShapes: number, target: NdArray, current: NdArray, buffer: NdArray, lastScore: number): State => {
+export const bestRandomState = (shapeTypes: string[], alpha: number, amountOfShapes: number, maxSize: number, target: NdArray, current: NdArray, buffer: NdArray, lastScore: number): State => {
   const xBound: number = current.shape[0] - 1;
   const yBound: number = current.shape[1] - 1;
 
@@ -15,7 +15,7 @@ export const bestRandomState = (shapeTypes: string[], alpha: number, amountOfSha
   let bestState = null;
 
   for (let i = 0; i < amountOfShapes; i += 1) {
-    const shape: Shape = randomShapeOf(shapeTypes, xBound, yBound);
+    const shape: Shape = randomShapeOf(shapeTypes, xBound, yBound, maxSize);
     const state: State = new State(shape, alpha, target, current, buffer);
     const energy: number = state.energy(lastScore);
 
@@ -67,6 +67,7 @@ export const bestHillClimbState = (options: Options,
     options.shapeTypes,
     options.alpha,
     options.amountOfShapes,
+    options.maxSize,
     target,
     current,
     buffer,

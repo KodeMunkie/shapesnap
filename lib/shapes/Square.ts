@@ -9,11 +9,11 @@ export class Square extends Shape {
   private y: number;
   private size: number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.x = randomIntInclusive(0, xBound);
     this.y = randomIntInclusive(0, yBound);
-    this.size = clampToInt(randomIntInclusive(1, Square.MAX_SIZE*2), 1, xBound - this.x);
+    this.size = clampToInt(randomIntInclusive(1, this.maxSize*2), 1, xBound - this.x);
   }
 
   set props([x, y, size]) {
@@ -39,7 +39,7 @@ export class Square extends Shape {
   }
 
   clone(): Shape {
-    const square: Square = new Square(this.xBound, this.yBound);
+    const square: Square = new Square(this.xBound, this.yBound, this.maxSize);
     square.props = this.props;
     return square;
   }

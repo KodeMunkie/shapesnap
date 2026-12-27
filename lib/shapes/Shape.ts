@@ -1,18 +1,24 @@
 //@ts-ignore
 import fd from 'fdrandom';
 import { ShapeNameProps } from './ShapeNameProps';
+import { DEFAULTS } from '../config/defaults';
 
 export abstract class Shape {
 
-  static MAX_SIZE: number;
+  /**
+   * @param xBound largest valid x coordinate (image width - 1)
+   * @param yBound largest valid y coordinate (image height - 1)
+   * @param maxSize bound for the initial size of the shape and for the magnitude of each mutation
+   */
+  protected constructor(public xBound: number, public yBound: number, public maxSize: number = DEFAULTS.maxSize) {}
 
-  protected random(min: number = 0, max: number = Shape.MAX_SIZE): number {
-    //return fd.vrange(min, max,0.5);
-    //return fd.gpick(min, max, 0.25);
-    return fd.gteat(min, max);
+  /**
+   * Returns a bell-curve distributed offset in the range [-range, range], centred on zero,
+   * so that mutations are equally likely to move/shrink a shape as to move/grow it.
+   */
+  protected random(range: number = this.maxSize): number {
+    return fd.gteat(-range, range);
   };
-
-  protected constructor(public xBound: number, public yBound: number){}
 
   abstract clone(): Shape;
 

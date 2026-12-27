@@ -42,20 +42,25 @@ Note that this is only a quickly created script with a hardcoded config for my o
 npm install -g tsx
 tsx runner.ts images/robot.png ./robot.svg
 ```
-## Usage with transpile and node
+## Building the library
 
 ```
 npm run build
-node ./dist/runner.js images/robot.png ./robot.svg
 ```
+
+This bundles the library (not the runner) to `dist/Shapesnap.js`, with type declarations, for use through the API below.
 
 # API
 
 ## Usage
 
+```javascript
+import { Shapesnap } from 'shapesnap';
+```
+
 Auto stepping with [options.steps]
 ```javascript
-return new ShapeSnap( target, [options] ).autostep().svg
+return new Shapesnap( target, [options] ).autoStep().svg
 ```
 
 Within a for loop
@@ -68,20 +73,20 @@ return shapesnap.svg;
 
 
 ## Constructor
-### new ShapeSnap( target, [options] )
+### new Shapesnap( target, [options] )
 
 ## Options
 
 | Param                      | Type                              | Default                                                                               | Description                                                                                                                                                                              |
 |----------------------------|-----------------------------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| target                     | <code>NdArray</code>              |                                                                                       | The image to render to svg                                                                                                                                                               |
-| [options]                  | <code>Object</code>               | All of the below                                                                      | Configuration options                                                                                                                                                                    |
-| [options.alpha]            | <code>number</code>               | <code>192</code>                                                                      | The opacity of the shapes (0-255)                                                                                                                                                        |
+| target                     | <code>NdArray</code>              |                                                                                       | The image to render to svg, shaped `[width, height, channels]` with RGB or RGBA channels from 0 - 255                                                                                                                                                            |
+| [options]                  | <code>Object</code>               | All of the below                                                                      | Configuration options. Every option is optional; missing or invalid values fall back to the defaults, and the object you pass is not modified                                                                                                                                                                 |
+| [options.alpha]            | <code>number</code>               | <code>192</code>                                                                      | The opacity of the shapes (1-255)                                                                                                                                                        |
 | [options.amountOfShapes]   | <code>number</code>               | <code>40</code>                                                                       | The number of shapes to try per step                                                                                                                                                     |
 | [options.amountOfAttempts] | <code>number</code>               | <code>2</code>                                                                        | The number of times to mutate each candidate shape                                                                                                                                       |
-| [options.background]       | <code>Array.&lt;number&gt;</code> | Auto calculated blend                                                                 | Optional background color, expressed as an array of four numbers between 0 - 255 for respectively red, green, blue and transparency                                                      |
-| [options.maxSize]          | <code>number</code>               | <code>24</code>                                                                       | The maximum size of any shape in SVG pixels e.g. for radius it is 1x, for width 2x.                                                                                                      |
-| [options.shapeTypes]       | <code>Array.&lt;string&gt;</code> | ```'Circle', 'Cubic', 'Ellipse', 'Line', 'Quadratic', 'Rect', 'Square', 'Triangle'``` | The types of shapes to use when generating the image, available are: `Circle`, `Cubic`, `RotatedEllipse`, `Ellipse`, `Line`, `Quadratic`, `Rect`, `RotatedRect`, `Square` and `Triangle` |
+| [options.backgroundColor]  | <code>Object</code>               | Average color of the target                                                           | Optional background color, expressed as an object `{ r, g, b, a }` where `r`, `g` and `b` are 0 - 255 and `a` should be 255 (opaque)                                                     |
+| [options.maxSize]          | <code>number</code>               | <code>24</code>                                                                       | The maximum initial size of any shape in SVG pixels e.g. for radius it is 1x, for width 2x. Also bounds how far a shape can move or resize in one mutation.                                                                                                    |
+| [options.shapeTypes]       | <code>Array.&lt;string&gt;</code> | ```'Circle', 'Cubic', 'Ellipse', 'Line', 'Quadratic', 'Rect', 'Square', 'Triangle'``` | The types of shapes to use when generating the image, available are: `Circle`, `Cubic`, `RotatedEllipse`, `Ellipse`, `Line`, `Quadratic`, `Rect`, `RotatedRect`, `Square` and `Triangle`. The rotated types are opt-in. |
 | [options.steps]            | <code>number</code>               | <code>2400</code>                                                                     | The number of steps to attempt, this is directly relational to the number of final shapes in the image                                                                                   |
 
 
@@ -105,7 +110,7 @@ Get the current difference
 ### shapesnap.step() ⇒ <code>Shapesnap</code>
 Add a single new shape
 
-### shapesnap.autostep( [callback: (progress:String) => void] ) ⇒ <code>Shapesnap</code>
+### shapesnap.autoStep( [callback: (progress:String) => void] ) ⇒ <code>Shapesnap</code>
 Adds the option.steps number of steps with each 10% progression passed to the (optional) callback.
 If no callback is specified it outputs to the console.
 

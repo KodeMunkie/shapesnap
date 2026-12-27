@@ -23,7 +23,7 @@ export const deduplicateArrayOfArrays = (input: any[]): number[][]  => {
  * @param {number} y y coordinate of point to rotate
  * @param {number} cx center of rectangle on x-axis
  * @param {number} cy center of rectangle on y-axis
- * @param {number} angle angle of rotation
+ * @param {number} angle angle of rotation in radians
  */
 
 export const rotateCorner = (x: number, y: number, cx: number, cy: number, angle: number): [number, number] => {

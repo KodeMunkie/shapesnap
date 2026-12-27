@@ -11,12 +11,12 @@ export class RotatedRect extends Shape {
   private height: number;
   private angle: number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.x = randomIntInclusive(0, xBound);
     this.y = randomIntInclusive(0, yBound);
-    this.width = clampToInt(randomIntInclusive(1, RotatedRect.MAX_SIZE*2), 1, xBound - this.x);
-    this.height = clampToInt(randomIntInclusive(1, RotatedRect.MAX_SIZE*2), 1, yBound - this.y);
+    this.width = clampToInt(randomIntInclusive(1, this.maxSize*2), 1, xBound - this.x);
+    this.height = clampToInt(randomIntInclusive(1, this.maxSize*2), 1, yBound - this.y);
     this.angle = randomIntInclusive(0, 179);
   }
 
@@ -46,7 +46,7 @@ export class RotatedRect extends Shape {
   }
 
   clone(): Shape {
-    const rectangle: RotatedRect = new RotatedRect(this.xBound, this.yBound);
+    const rectangle: RotatedRect = new RotatedRect(this.xBound, this.yBound, this.maxSize);
     rectangle.props = this.props;
     return rectangle;
   }
@@ -62,7 +62,7 @@ export class RotatedRect extends Shape {
         this.height = clampToInt(this.height + this.random(), 1, this.yBound - this.y);
         break;
       case 2:
-        this.angle = (this.angle + this.random(30)) % 180;
+        this.angle = (((this.angle + this.random(30)) % 180) + 180) % 180;
     }
   }
 
@@ -83,7 +83,9 @@ export class RotatedRect extends Shape {
     ];
 
     if (angle !== 0) {
-      vertices = vertices.map(vertex => rotateCorner(vertex[0], vertex[1], cx, cy, angle));
+      // angle is stored in degrees (as SVG rotate() expects); rotateCorner works in radians
+      const radians: number = angle * (Math.PI / 180);
+      vertices = vertices.map(vertex => rotateCorner(vertex[0], vertex[1], cx, cy, radians));
     }
     return toScanlines(vertices, this.xBound, this.yBound);
   }

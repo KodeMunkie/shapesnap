@@ -10,7 +10,9 @@ export const boundingBox = (cx: number, cy: number, rx: number, ry: number, angl
   let vertices: number[][] = [[cx - rx, cy - ry], [cx + rx, cy - ry], [cx - rx, cy + ry], [cx + rx, cy + ry]];
 
   if (angle !== 0) {
-    vertices = vertices.map(([x, y]) => rotateCorner(x, y, cx, cy, angle));
+    // angle is in degrees; rotateCorner works in radians
+    const radians: number = angle * (Math.PI / 180);
+    vertices = vertices.map(([x, y]) => rotateCorner(x, y, cx, cy, radians));
   }
 
   return polygon.boundingBox(vertices, xBound, yBound);

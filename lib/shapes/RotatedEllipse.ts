@@ -11,12 +11,12 @@ export class RotatedEllipse extends Shape {
   private ry: number;
   private angle: number;
 
-  constructor(xBound: number, yBound: number) {
-    super(xBound, yBound);
+  constructor(xBound: number, yBound: number, maxSize?: number) {
+    super(xBound, yBound, maxSize);
     this.cx = randomIntInclusive(0, xBound);
     this.cy = randomIntInclusive(0, yBound);
-    this.rx = randomIntInclusive(1, RotatedEllipse.MAX_SIZE);
-    this.ry = randomIntInclusive(1, RotatedEllipse.MAX_SIZE);
+    this.rx = randomIntInclusive(1, this.maxSize);
+    this.ry = randomIntInclusive(1, this.maxSize);
     this.angle = randomIntInclusive(0, 179);
   }
 
@@ -46,7 +46,7 @@ export class RotatedEllipse extends Shape {
   }
 
   clone(): Shape {
-    const ellipse: RotatedEllipse = new RotatedEllipse(this.xBound, this.yBound);
+    const ellipse: RotatedEllipse = new RotatedEllipse(this.xBound, this.yBound, this.maxSize);
     ellipse.props = this.props;
     return ellipse;
   }
@@ -62,7 +62,7 @@ export class RotatedEllipse extends Shape {
         this.ry = clampToInt(this.ry + this.random(), 1, this.yBound / 2);
         break;
       case 2:
-        this.angle = (this.angle + this.random(30)) % 180;
+        this.angle = (((this.angle + this.random(30)) % 180) + 180) % 180;
     }
   }
 
